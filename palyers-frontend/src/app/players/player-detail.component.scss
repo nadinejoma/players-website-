@@ -1,0 +1,162 @@
+// Brown color scheme
+$primary-color: #8B4513; // SaddleBrown
+$secondary-color: #A0522D; // Sienna
+$accent-color: #CD853F; // Peru
+$light-brown: #F5F5DC; // Beige
+$dark-brown: #654321; // Dark Brown
+$border-color: #D2B48C; // Tan
+$shadow: 0 2px 4px rgba(139, 69, 19, 0.2);
+$border-radius: 8px;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Page Layout
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  padding: 2rem;
+}
+
+// Hero Section
+.hero {
+  background: $light-brown;
+  border-radius: $border-radius;
+  padding: 3rem;
+  margin-bottom: 2rem;
+  box-shadow: $shadow;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  &-content {
+    flex: 1;
+  }
+
+  &-title {
+    font-size: 2.5rem;
+    color: $dark-brown;
+    margin: 0;
+  }
+
+  .btn-back {
+    background: $primary-color;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: $border-radius;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background: darken($primary-color, 10%);
+    }
+  }
+}
+
+// Player Detail Section
+.player-detail {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.player-card {
+  background: $light-brown;
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: $shadow;
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.image-section {
+  flex: 1;
+  max-height: 400px;
+  overflow: hidden;
+
+  .player-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.info-section {
+  flex: 1;
+  padding: 2rem;
+
+  .player-name {
+    font-size: 2rem;
+    color: $dark-brown;
+    margin-bottom: 1rem;
+  }
+
+  .player-info {
+    font-size: 1.2rem;
+    color: $secondary-color;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .player-id {
+    font-size: 1rem;
+    color: $secondary-color;
+    padding: 0.5rem 1rem;
+    background: rgba(139, 69, 19, 0.1);
+    border-radius: $border-radius;
+    display: inline-block;
+  }
+}
+
+// State Messages
+.state, .error-state {
+  @include flex-center;
+  padding: 3rem;
+  font-size: 1.2rem;
+  color: $secondary-color;
+  background: $light-brown;
+  border-radius: $border-radius;
+  margin: 2rem auto;
+  max-width: 400px;
+  text-align: center;
+}
+
+.error-state {
+  h2 {
+    color: $dark-brown;
+    margin-bottom: 1rem;
+  }
+
+  .btn-back {
+    margin-top: 1rem;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .player-card {
+    margin: 0 1rem;
+  }
+
+  .info-section {
+    padding: 1.5rem;
+  }
+}

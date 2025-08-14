@@ -1,0 +1,90 @@
+<div class="page">
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Football Players</h1>
+      <p class="hero-subtitle">A curated list of world-class talents</p>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">Total: {{ players().length }}</span>
+      <button class="btn-add" (click)="toggleAddForm()">
+        {{ showAddForm() ? 'Cancel' : 'Add New Player' }}
+      </button>
+    </div>
+  </section>
+
+  @if (showAddForm()) {
+    <section class="add-player-section">
+      <h3>Add New Player</h3>
+      <form [formGroup]="playerForm" (ngSubmit)="createNewPlayer()" class="player-form">
+        <div class="form-group">
+          <label for="name">Player Name:</label>
+          <input 
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Enter player name">
+        
+        </div>
+
+        <div class="form-group">
+          <label for="imgURL">Image URL:</label>
+          <input 
+            id="imgURL"
+            type="url"
+            formControlName="imgURL"
+            placeholder="https://example.com/image.jpg">
+          
+        </div>
+
+        <div class="form-group">
+          <label for="info">Player Information:</label>
+          <textarea 
+            id="info"
+            formControlName="info"
+            rows="4"
+            placeholder="Enter player details and information">
+          </textarea>
+         
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">
+            Add  New Player
+          </button>
+          
+          <button type="button" (click)="toggleAddForm()" class="btn-cancel">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  @if (isLoading()) {
+    <div class="state">Loading...</div>
+  }
+
+  @if (!isLoading()) {
+    <div class="grid">
+      @for (player of players(); track player.id) {
+        <article class="card">
+          <div class="image-wrap">
+            <img class="avatar" [src]="player.imgURL" [alt]="player.name" />
+          </div>
+          <div class="body">
+            <h2 class="name">{{ player.name }}</h2>
+            <p class="info">{{ player.info }}</p>
+          </div>
+          <!-- Delete button styled as X -->
+          <button class="delete-btn" (click)="deletePlayer(player.id)" aria-label="Delete player">
+            ×
+          </button>
+        </article>
+      }
+    </div>
+  }
+
+</div>
+
+
+

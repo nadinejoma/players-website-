@@ -1,0 +1,37 @@
+<div class="page">
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Player Details</h1>
+    </div>
+    <button class="btn-back" (click)="goBack()">← Back to Players</button>
+  </section>
+
+  @if (isLoading()) {
+    <div class="state">Loading player details...</div>
+  }
+
+  @if (errorMessage()) {
+    <div class="error-state">
+      <h2>Error</h2>
+      <p>{{ errorMessage() }}</p>
+      <button class="btn-back" (click)="goBack()">Go Back</button>
+    </div>
+  }
+
+  @if (player() && !isLoading()) {
+    <section class="player-detail">
+      <div class="player-card">
+        <div class="image-section">
+          <img [src]="player()!.imgURL" [alt]="player()!.name" class="player-image" />
+        </div>
+        <div class="info-section">
+          <h2 class="player-name">{{ player()!.name }}</h2>
+          <p class="player-info">{{ player()!.info }}</p>
+          <div class="player-id">
+            <strong>Player ID:</strong> {{ player()!.id }}
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+</div>
